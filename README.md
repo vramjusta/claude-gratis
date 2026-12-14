@@ -47,6 +47,9 @@ claude-gratis
 
 Eliges el modelo con las flechas (★ = recomendados) y se abre Claude Code. Para salir: `/exit` o Ctrl+C dos veces.
 
+Empieza en **modo normal**: te pregunta antes de cada cambio o comando. Con **Mayús+Tab** pasas a «aceptar ediciones».
+El «modo automático» de Claude Code no funciona con estos modelos (su control de seguridad solo va con Claude).
+
 ---
 
 ## Comandos

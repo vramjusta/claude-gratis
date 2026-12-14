@@ -118,6 +118,12 @@ def preparar_config(config_dir: Path) -> None:
     f = config_dir / ".claude.json"
     if not f.exists():
         f.write_text('{"hasCompletedOnboarding": true, "theme": "dark"}\n', encoding="utf-8")
+    # El «modo automático» de Claude Code comprueba cada acción con un servicio de Anthropic que solo funciona con
+    # modelos de Claude: con los de NVIDIA se queda bloqueado a mitad de tarea. Empezamos en el modo normal, que
+    # pregunta antes de cada acción (con Mayús+Tab se cambia a «aceptar ediciones»).
+    s = config_dir / "settings.json"
+    if not s.exists():
+        s.write_text('{\n  "permissions": {"defaultMode": "default"}\n}\n', encoding="utf-8")
 
 
 def lanzar(modelo: str, argumentos: list[str]) -> int:

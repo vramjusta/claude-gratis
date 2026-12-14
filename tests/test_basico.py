@@ -44,6 +44,8 @@ def test_preparar_config_no_pisa_lo_existente(tmp_path):
     cfg = tmp_path / "config"
     lanzar.preparar_config(cfg)
     assert '"hasCompletedOnboarding": true' in (cfg / ".claude.json").read_text(encoding="utf-8")
+    import json
+    assert json.loads((cfg / "settings.json").read_text(encoding="utf-8"))["permissions"]["defaultMode"] == "default"
     (cfg / ".claude.json").write_text("{}", encoding="utf-8")
     lanzar.preparar_config(cfg)
     assert (cfg / ".claude.json").read_text(encoding="utf-8") == "{}"
