@@ -1,0 +1,21 @@
+[project]
+name = "claude-gratis"
+version = "1.0.0"
+description = "Claude Code con modelos gratis de NVIDIA (build.nvidia.com), sin tarjeta gráfica."
+readme = "README.md"
+license = "MIT"
+requires-python = ">=3.10,<3.14"
+dependencies = [
+    "litellm[proxy]==1.113.4",
+    "prompt_toolkit>=3.0.50",
+]
+
+[project.scripts]
+claude-gratis = "claude_gratis.cli:main"
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+packages = ["claude_gratis"]

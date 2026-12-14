@@ -1,0 +1,9 @@
+# Traductor: Claude Code habla el formato de Anthropic y NVIDIA el de OpenAI.
+# Cualquier nombre de modelo se manda tal cual a NVIDIA.
+model_list:
+  - model_name: "*"
+    litellm_params:
+      model: "nvidia_nim/*"
+      api_key: os.environ/NVIDIA_API_KEY
+litellm_settings:
+  drop_params: true
